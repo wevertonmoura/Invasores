@@ -5,7 +5,9 @@ import { RunTracker } from './pages/RunTracker';
 import Profile from './pages/Profile';
 import MyRuns from './pages/MyRuns';
 import RunDetails from './pages/RunDetails';
+// Make sure the file exists at the specified path
 import Settings from './pages/Settings';
+// If the file is missing, create 'src/pages/Settings.tsx' with a basic component:
 // IMPORTANTE: Importe as novas páginas aqui
 import Events from './pages/Events';
 import Community from './pages/Community';

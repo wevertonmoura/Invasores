@@ -11,7 +11,8 @@ export default function Community() {
       desc: "Treino pago! 🔥 Hoje foi dia de bater recorde nos 5km. A evolução é constante!",
       stats: { km: "5.02", pace: "4:50", time: "24:15" },
       likes: 24,
-      comments: 5
+      comments: 5,
+      location: null // Não tem localização específica
     },
     {
       id: 2,
@@ -20,7 +21,8 @@ export default function Community() {
       desc: "Corrida leve pela orla de Boa Viagem. O nascer do sol estava incrível hoje! ☀️🌊",
       stats: { km: "8.15", pace: "5:30", time: "45:10" },
       likes: 56,
-      comments: 12
+      comments: 12,
+      location: "Orla de Boa Viagem" // Adicionado para demonstração
     },
     {
       id: 3,
@@ -29,7 +31,8 @@ export default function Community() {
       desc: "Galera reunida para o longão de domingo! Quem vai no próximo? 🚀",
       stats: null, // Post sem treino, só texto/foto
       likes: 102,
-      comments: 34
+      comments: 34,
+      location: null
     }
   ];
 
@@ -81,6 +84,16 @@ export default function Community() {
 
               {/* Conteúdo */}
               <p className="text-zinc-300 text-sm mb-4 leading-relaxed">{post.desc}</p>
+
+              {/* **CORREÇÃO AQUI**: Usando o MapPin se houver localização */}
+              {post.location && (
+                  <div className="flex items-center gap-1 text-inv-orange mb-4">
+                      <MapPin size={14} />
+                      <span className="text-xs font-semibold">{post.location}</span>
+                  </div>
+              )}
+              {/* FIM DA CORREÇÃO */}
+
 
               {/* Card de Stats do Treino (Se tiver) */}
               {post.stats && (
